@@ -1,0 +1,197 @@
+
+.manage-categories-page {
+    padding: 35px;
+    width: 100%;
+    color: var(--color-ink);
+}
+
+.manage-categories-page > h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: var(--color-ink);
+}
+
+.manage-categories-page > p {
+    color: var(--color-muted);
+    margin-bottom: 25px;
+}
+
+.category-message {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.category-form-container,
+.categories-list-container {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.category-form-container {
+    background: linear-gradient(135deg, var(--color-brand-soft) 0%, var(--color-page) 60%, var(--color-page) 100%);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 8px 24px rgba(24, 36, 58, 0.08);
+}
+
+.category-form-container h2,
+.categories-list-container h2 {
+    margin-bottom: 20px;
+    color: var(--color-ink);
+}
+
+.category-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.category-form label {
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.category-form input,
+.category-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: #fff;
+    font-size: 14px;
+    outline: none;
+}
+
+.category-form input:focus,
+.category-form textarea:focus {
+    border-color: var(--color-brand);
+}
+
+.category-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.category-form button {
+    background: var(--color-brand);
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.category-form button:hover {
+    background: var(--color-brand-hover);
+}
+
+.category-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Categories Grid */
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.category-admin-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 15px;
+    background: #fff;
+}
+
+.category-admin-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.category-admin-card h3 {
+    margin-bottom: 8px;
+    color: var(--color-ink);
+}
+
+.category-admin-card p {
+    color: var(--color-muted);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.category-admin-card span {
+    display: inline-block;
+    color: #2e7d32;
+    font-size: 13px;
+    margin-bottom: 12px;
+    margin-top: auto;
+}
+
+.category-admin-card button {
+    display: block;
+    width: 100%;
+    background: var(--color-danger);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    min-height: 44px;
+    margin-top: 5px;
+}
+
+.category-admin-card button:not(.edit-category-btn):hover {
+    background: #c62828;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .manage-categories-page {
+        padding: 18px;
+    }
+
+    .category-form-container,
+    .categories-list-container {
+        padding: 18px;
+    }
+}
+
+/* Edit Category Button */
+.edit-category-btn {
+    background-color: var(--color-brand);
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    margin: 5px 0 0;
+    cursor: pointer;
+}
+
+.edit-category-btn:hover {
+    background-color: var(--color-brand-hover);
+}
+
+/* Cancel Edit Button */
+.category-form button[type="button"] {
+    background-color: var(--color-muted);
+    color: white;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 5px;
+    margin-left: 8px;
+    cursor: pointer;
+}

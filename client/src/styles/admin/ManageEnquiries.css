@@ -1,0 +1,118 @@
+
+.manage-enquiries-page {
+    padding: 35px;
+    width: 100%;
+    color: var(--color-ink);
+}
+
+.manage-enquiries-header {
+    margin-bottom: 30px;
+}
+
+.manage-enquiries-header h1 {
+    font-size: 28px;
+    color: var(--color-ink);
+    margin-bottom: 8px;
+}
+
+.manage-enquiries-header p {
+    color: var(--color-muted);
+}
+
+/* Message */
+.enquiry-message {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+/* Enquiries List */
+.enquiries-list-container {
+    background: linear-gradient(135deg, var(--color-brand-soft) 0%, var(--color-page) 60%, var(--color-page) 100%);
+    padding: 25px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(24, 36, 58, 0.08);
+}
+
+.enquiries-list-container h2 {
+    margin-bottom: 22px;
+    color: var(--color-ink);
+}
+
+.enquiries-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.enquiries-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+.enquiries-table th,
+.enquiries-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.enquiries-table th {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-weight: 600;
+}
+
+.enquiries-table td {
+    font-size: 14px;
+}
+
+.enquiry-message-cell {
+    min-width: 200px;
+    max-width: 280px;
+    white-space: normal;
+    line-height: 1.5;
+}
+
+.delete-enquiry-btn {
+    background: var(--color-danger);
+    color: white;
+    border: none;
+    padding: 8px 13px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.delete-enquiry-btn:hover {
+    background: #c62828;
+}
+
+.empty-enquiries {
+    text-align: center;
+    color: var(--color-muted);
+    padding: 25px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .manage-enquiries-page {
+        padding: 18px;
+    }
+
+    .enquiries-list-container {
+        padding: 18px;
+    }
+}
+
+.enquiry-status-select {
+    padding: 7px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: white;
+    font-size: 14px;
+}
+

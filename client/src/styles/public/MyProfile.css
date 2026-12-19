@@ -1,0 +1,172 @@
+
+.my-profile-container {
+  min-height: 72vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 64px 20px;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(var(--color-brand-rgb), 0.08), transparent 34%),
+    var(--color-page);
+}
+
+.my-profile-card {
+  width: 100%;
+  max-width: 680px;
+  padding: clamp(28px, 5vw, 48px);
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(17, 27, 46, 0.1);
+}
+
+.profile-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-brand);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.my-profile-card h2 {
+  color: var(--color-ink);
+  font-size: clamp(28px, 4vw, 34px);
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  margin: 0 0 10px;
+}
+
+.my-profile-card > p {
+  color: var(--color-muted);
+  margin: 0 0 28px;
+}
+
+.my-profile-card form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.profile-field:nth-of-type(4),
+.profile-field:nth-of-type(5) {
+  grid-column: 1 / -1;
+}
+
+.profile-field label {
+  margin-bottom: 7px;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  font-size: 14px;
+}
+
+.profile-field input,
+.profile-field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--color-ink);
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.profile-field input:focus,
+.profile-field textarea:focus {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px rgba(var(--color-brand-rgb), 0.13);
+  outline: none;
+}
+
+.profile-field input[readonly] {
+  background: #f2f4f8;
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+.profile-field textarea {
+  resize: vertical;
+}
+
+.profile-update-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-brand);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+  grid-column: 1 / -1;
+}
+
+.profile-update-btn:hover {
+  transform: translateY(-1px);
+  background: var(--color-brand-hover);
+  box-shadow: 0 8px 18px rgba(var(--color-brand-rgb), 0.2);
+}
+
+.profile-update-btn:disabled {
+  background: #9aa4b2;
+  cursor: not-allowed;
+}
+
+.profile-error,
+.profile-success {
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.profile-error {
+  color: var(--color-danger);
+  background: #ffebee;
+  border: 1px solid #ef9a9a;
+}
+
+.profile-success {
+  color: #2e7d32;
+  background: #e8f5e9;
+  border: 1px solid #a5d6a7;
+}
+
+.profile-message {
+  min-height: 60vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+  color: var(--color-muted);
+}
+
+@media (max-width: 550px) {
+  .my-profile-container {
+    min-height: 68vh;
+    padding: 40px 16px;
+  }
+
+  .my-profile-card form {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-field,
+  .profile-field:nth-of-type(4),
+  .profile-field:nth-of-type(5),
+  .profile-update-btn {
+    grid-column: 1;
+  }
+}

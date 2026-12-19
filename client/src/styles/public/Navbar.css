@@ -1,0 +1,319 @@
+.home-announcement {
+    display: flex;
+    min-height: 36px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px max(5%, calc((100% - 1400px) / 2));
+    background: var(--color-brand);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+}
+
+.home-announcement a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.home-announcement a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.home-social-icons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.home-social-icons img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    object-fit: cover;
+}
+
+.navbar {
+    position: sticky;
+    z-index: 1000;
+    top: 0;
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(17, 27, 46, 0.97);
+    box-shadow: 0 8px 24px rgba(17, 27, 46, 0.1);
+    backdrop-filter: blur(14px);
+}
+
+.navbar-container {
+    display: flex;
+    width: min(94%, 1440px);
+    min-height: 78px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin: 0 auto;
+}
+
+.navbar-logo {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    text-decoration: none;
+}
+
+.navbar-logo img {
+    width: 66px;
+    height: 66px;
+    object-fit: contain;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 1.15vw, 17px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.navbar-links > li {
+    flex-shrink: 0;
+}
+
+.navbar-links a {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 160ms ease;
+    white-space: nowrap;
+}
+
+.navbar-links > li > a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+}
+
+.navbar-login-link,
+.navbar-register-link {
+    padding: 0 13px;
+    border-radius: 6px;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.navbar-login-link {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.navbar-register-link {
+    background: var(--color-brand);
+    color: #fff !important;
+}
+
+.navbar-register-link:hover,
+.navbar-register-link:focus-visible {
+    background: var(--color-brand-hover);
+}
+
+.navbar-account {
+    position: relative;
+}
+
+.navbar-account-trigger {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px 5px 5px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    list-style: none;
+}
+
+.navbar-account-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.navbar-account-trigger::after {
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    content: "";
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.navbar-account-avatar {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-brand);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.navbar-account[open] .navbar-account-trigger {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.navbar-account .account-menu {
+    top: calc(100% + 8px);
+    right: 0;
+    left: auto;
+    display: none;
+}
+
+.navbar-account[open] .account-menu {
+    display: block;
+}
+
+.account-menu li a,
+.account-menu li button {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.9);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.account-menu li a:hover,
+.account-menu li button:hover,
+.account-menu li a:focus-visible,
+.account-menu li button:focus-visible {
+    background: #31425e;
+    color: #fff;
+}
+
+.navbar-links a:hover,
+.navbar-links a:focus-visible {
+    color: var(--color-brand-bright);
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% - 8px);
+    left: -16px;
+    display: none;
+    min-width: 230px;
+    margin: 0;
+    padding: 8px;
+    border: 1px solid #31425e;
+    border-radius: 9px;
+    background: var(--color-ink-soft);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
+    list-style: none;
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+.dropdown-menu li a:hover,
+.dropdown-menu li a:focus-visible {
+    background: var(--color-ink-soft);
+}
+
+@media (max-width: 900px) {
+    .navbar-container {
+        width: 92%;
+        min-height: 76px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 24px;
+        padding: 10px 0;
+    }
+
+    .navbar-logo img {
+        width: 58px;
+        height: 58px;
+    }
+
+    .navbar-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 10px;
+    }
+
+    .navbar-links a {
+        font-size: 13px;
+    }
+
+    .navbar-links > li > a {
+        min-height: 36px;
+    }
+
+    .navbar-login-link,
+    .navbar-register-link {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    .navbar-account-trigger {
+        min-height: 36px;
+    }
+
+    .dropdown-menu {
+        top: 100%;
+    }
+}
+
+@media (max-width: 520px) {
+    .home-announcement {
+        justify-content: center;
+        gap: 8px;
+        font-size: 11px;
+    }
+
+    .navbar-container {
+        gap: 8px;
+    }
+
+    .navbar-links {
+        gap: 2px 14px;
+    }
+
+    .navbar-links a {
+        font-size: 13px;
+    }
+}
