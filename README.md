@@ -70,53 +70,24 @@ FitSphere/
 
 ## Getting started
 
-### 1. Clone the repository
+### Clone the repository
 
 ```bash
 git clone <your-repository-url>
 cd FitSphere
 ```
 
-### 2. Configure the server
+### Start the server
 
 ```bash
 cd server
 npm install
-cp .env.example .env
-```
-
-Update `server/.env` with your own values:
-
-```env
-PORT=5000
-MONGO_URI=mongodb://127.0.0.1:27017/fitsphere
-JWT_SECRET=replace-with-a-long-random-admin-secret
-CUSTOMER_JWT_SECRET=replace-with-a-long-random-customer-secret
-
-ADMIN_NAME=FitSphere Admin
-ADMIN_EMAIL=admin@example.com
-ADMIN_PASSWORD=change-this-password
-```
-
-> Use different, strong values for `JWT_SECRET` and `CUSTOMER_JWT_SECRET`.
-
-### 3. Create the first admin account
-
-Run this once after MongoDB is available and the admin variables are configured:
-
-```bash
-node scripts/createAdmin.js
-```
-
-### 4. Start the API
-
-```bash
 npm run dev
 ```
 
 The API will be available at `http://localhost:5000`. Its health route is `http://localhost:5000/`.
 
-### 5. Start the frontend
+### Start the frontend
 
 Open a second terminal:
 
@@ -127,18 +98,6 @@ npm run dev
 ```
 
 Vite will print the local frontend URL, usually `http://localhost:5173`.
-
-## Environment configuration
-
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `PORT` | No | API port. Defaults to `5000` |
-| `MONGO_URI` | Yes | MongoDB connection string |
-| `JWT_SECRET` | Yes | Signs admin authentication tokens |
-| `CUSTOMER_JWT_SECRET` | Yes | Signs customer authentication tokens |
-| `ADMIN_NAME` | For setup only | Name for the initial admin |
-| `ADMIN_EMAIL` | For setup only | Email for the initial admin |
-| `ADMIN_PASSWORD` | For setup only | Password for the initial admin |
 
 ## Available scripts
 
@@ -161,7 +120,6 @@ Run these from `server/`:
 | --- | --- |
 | `npm run dev` | Start the API with Nodemon |
 | `npm start` | Start the API with Node.js |
-| `node scripts/createAdmin.js` | Create or initialize the configured admin account |
 
 ## API overview
 
@@ -180,7 +138,7 @@ The REST API is grouped under the following route prefixes:
 | `/api/website-content` | Website content management |
 | `/uploads` | Uploaded image files |
 
-The `server/postman/` directory contains Postman collections and environment resources for API testing.
+The `server/postman/` directory contains Postman collections and supporting resources for API testing.
 
 ## Access routes
 
@@ -204,20 +162,3 @@ The `server/postman/` directory contains Postman collections and environment res
 - Authentication tokens are stored in `sessionStorage` and attached to API requests through Axios interceptors.
 - Uploaded files are served from the Express `/uploads` path.
 - MongoDB must be running before the server is started.
-
-## Production checklist
-
-Before deploying:
-
-- Replace local MongoDB and API URLs with production values
-- Use strong and unique JWT secrets
-- Configure environment variables through the hosting provider
-- Disable or restrict CORS origins appropriately
-- Configure persistent storage for uploaded images
-- Use HTTPS
-- Change the initial admin password
-- Enable centralized logging and monitoring
-
-## License
-
-Add a license that matches how you intend others to use, modify, or distribute this project.
